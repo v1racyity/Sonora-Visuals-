@@ -106,6 +106,53 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opac
 @media(max-width:560px){.export-row{grid-template-columns:1fr 1fr}.actions{flex-wrap:wrap}.actions #export{flex:1 1 100%}}
 
 </head>
+</style>
+
+/* ── SONORA LIQUID STUDIO · inspired by the v1racity reference ── */
+:root{--glass-line:rgba(255,255,255,.19);--ease-out:cubic-bezier(.22,1,.36,1);--spring-out:cubic-bezier(.2,.9,.25,1.12)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(75% 55% at 8% -8%,rgba(180,105,255,.18),transparent 68%),radial-gradient(65% 55% at 100% 12%,rgba(242,112,197,.13),transparent 70%),radial-gradient(55% 60% at 50% 110%,rgba(105,75,210,.12),transparent 72%),#0b0911}
+#ambientCanvas{opacity:.68;filter:saturate(1.15)}
+.shell{position:relative;isolation:isolate}
+.shell:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(125deg,transparent 15%,rgba(255,255,255,.018) 48%,transparent 78%)}
+.brand .mark{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 #ffffff66,0 8px 30px #bd68e455,0 0 0 5px #ffffff08}
+.brand .mark:after{content:"";position:absolute;inset:-70% -30%;background:linear-gradient(115deg,transparent 38%,#ffffff66 49%,transparent 60%);transform:translateX(-70%) rotate(18deg);animation:sonoraSheen 7s var(--ease-out) infinite}
+@keyframes sonoraSheen{0%,62%{transform:translateX(-75%) rotate(18deg)}82%,100%{transform:translateX(75%) rotate(18deg)}}
+.tag,.tab,.filter,.check,.secondary,.template,.previewbox,.controls,.studio-widget{border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 45px -26px rgba(0,0,0,.8)}
+.tag{background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.035));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.studio-widget,.previewbox,.controls{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(168,119,255,.045));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,255,255,.035),0 24px 60px -28px #000;backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}
+.template{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 44%,rgba(174,112,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.035),0 16px 38px -25px #000;transition:transform .65s var(--spring-out),border-color .35s,box-shadow .45s}
+.template:after,.previewbox:after,.controls:after,.studio-widget:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 26%,transparent 70%,rgba(205,145,255,.045));opacity:.7}
+.template:hover,.template.selected{transform:translateY(-5px) scale(1.012);border-color:rgba(224,154,255,.58);box-shadow:inset 0 1px 0 #ffffff33,0 20px 50px -22px rgba(178,106,255,.32),0 0 0 1px #e8a9ff14}
+.thumb{box-shadow:inset 0 1px 0 #ffffff38,inset 0 -24px 42px #08051044}
+.thumb:before,.thumb:after{mix-blend-mode:screen;filter:blur(24px) saturate(1.2)}
+.tab,.filter,.check{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025));transition:transform .4s var(--spring-out),background .3s,border-color .3s,color .3s}
+.tab:active,.filter:active,.check:active{transform:scale(.96)}
+.tab.active,.filter.active{background:linear-gradient(135deg,rgba(239,120,199,.25),rgba(169,138,255,.2));border-color:rgba(232,165,255,.48);box-shadow:inset 0 1px 0 #ffffff24,0 7px 22px -14px #df83d9}
+.field input,.field select{background:linear-gradient(180deg,rgba(4,3,10,.48),rgba(255,255,255,.035));border-color:rgba(255,255,255,.16);box-shadow:inset 0 2px 8px #0005,inset 0 1px 0 #ffffff08;transition:border-color .3s,box-shadow .3s,background .3s}
+.field input:focus,.field select:focus{border-color:rgba(222,153,255,.65);box-shadow:0 0 0 3px rgba(196,118,255,.13),inset 0 2px 8px #0005}
+.primary,.secondary{position:relative;overflow:hidden;transition:transform .45s var(--spring-out),filter .3s,box-shadow .35s}
+.primary{background:linear-gradient(115deg,#e77bbf 0%,#b07bfa 56%,#8d83ff 100%);box-shadow:inset 0 1px 0 #ffffff80,0 10px 28px -12px #bd70eeaa;color:#160e20}
+.primary:hover{filter:brightness(1.09);box-shadow:inset 0 1px 0 #ffffffaa,0 14px 34px -12px #bd70eecc}
+.secondary{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 #ffffff24,0 8px 20px -15px #000}
+.primary:active,.secondary:active{transform:scale(.96)}
+.stage{box-shadow:0 22px 60px -22px #000c,inset 0 1px 0 #ffffff25;border:1px solid rgba(255,255,255,.16)}
+.stage:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -30px 60px #08051025}
+.platform{border-color:#ffffff80;background:linear-gradient(145deg,#ffffff38,#ffffff0b);box-shadow:inset 0 1px 0 #ffffff60,0 5px 16px #0005;backdrop-filter:blur(12px)}
+#sonoraSplash{background:radial-gradient(ellipse at 50% 46%,#30203e 0%,#17101f 35%,#08070d 75%);overflow:hidden}
+#sonoraSplash:before,#sonoraSplash:after{content:"";position:absolute;width:min(78vw,520px);aspect-ratio:1;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 90px #b66cff16,inset 0 0 90px #d977e511;animation:splashOrbit 16s linear infinite}
+#sonoraSplash:after{width:min(58vw,380px);animation-direction:reverse;animation-duration:22s;border-color:#e78dcf1c}
+@keyframes splashOrbit{to{transform:rotate(360deg) scale(1.04)}}
+.splash-lockup{position:relative;z-index:1;filter:drop-shadow(0 18px 42px #b66cff30)}
+.splash-mark{box-shadow:inset 0 1px 0 #ffffff88,0 12px 42px #c46be977,0 0 0 9px #ffffff08!important;border:1px solid #ffffff55!important}
+.splash-word{letter-spacing:.14em!important}
+.toast{background:linear-gradient(145deg,rgba(46,34,61,.96),rgba(22,17,31,.96));border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff20,0 14px 35px #0008;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bottom{background:linear-gradient(180deg,rgba(30,23,41,.86),rgba(13,10,19,.96));border-top:1px solid #ffffff20;box-shadow:0 -12px 35px -22px #000;backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35)}
+.bottom button.active{color:#f0a0dd;text-shadow:0 0 18px #d875dd88}
+@media(max-width:850px){.previewbox,.controls,.studio-widget{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.editor{gap:13px}}
+@media(max-width:560px){.shell{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(104px + env(safe-area-inset-bottom))}.top{padding:4px 2px}.studio-widget{border-radius:26px}.previewbox,.controls{border-radius:23px;padding:13px}.template{border-radius:17px}.thumb{border-radius:12px}.bottom{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.brand .mark:after,#sonoraSplash:before,#sonoraSplash:after{animation:none}}
+
 <body><canvas id="ambientCanvas" aria-hidden="true"></canvas><div id="sonoraSplash"><div class="splash-lockup"><div class="splash-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 14V9m5 9V6m5 13V4m5 12V8"/></svg></div><div class="splash-word">SONORA<span>VISUALS STUDIO</span></div></div></div><main class="shell">
 <header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M4 14V9m5 9V6m5 13V4m5 12V8"/></svg></div><span>SONORA <i>VISUALS</i></span></div><div class="top-meta"><span class="live-dot"></span><span class="tag">CREATIVE STUDIO <b>· BETA</b></span></div></header>
 <section class="studio-widget"><div class="widget-copy"><div class="widget-kicker">YOUR CREATIVE SPACE</div><div class="clock" id="homeClock">--:--</div><div class="date-line" id="homeDate">Загружаем дату…</div></div><div class="widget-title"><span class="widget-orbit"></span><div class="widget-script">Studio</div><div class="widget-sub">MAKE IT MOVE</div></div><div class="widget-shine"></div></section>
